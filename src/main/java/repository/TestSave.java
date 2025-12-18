@@ -1,7 +1,9 @@
 package repository;
 
+import entity.Bike;
 import entity.Car;
 import entity.Phone;
+import entity.Train;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -18,9 +20,13 @@ public class TestSave {
     public static void main(String[] args) {
 //        Phone phone=new Phone("MI",23000);
 
-        Car car=new Car("TATA");
+//        Car car=new Car("TATA");
 //        session.save(phone);
-        session.save(car);
+//        Bike bike=new Bike("Hero");
+//        session.save(bike);
+
+        Train train=new Train("Vande Bharat");
+        session.save(train);
         transaction.commit();
 
         System.out.println("success");

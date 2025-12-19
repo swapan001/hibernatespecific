@@ -18,15 +18,17 @@ public class TestSave {
     static Session session=sessionFactory.openSession();
     static Transaction transaction= session.beginTransaction();
     public static void main(String[] args) {
-//        Phone phone=new Phone("MI",23000);
+        Phone phone=new Phone("Realmi",23000.5);
 
 //        Car car=new Car("TATA");
 //        session.save(phone);
 //        Bike bike=new Bike("Hero");
 //        session.save(bike);
 
-        Train train=new Train("Vande Bharat");
-        session.save(train);
+//        Train train=new Train("Vande Bharat");
+//        session.save(train);
+        session.save(phone);
+
         transaction.commit();
 
         System.out.println("success");

@@ -5,10 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
+
 @Data
 @AllArgsConstructor
 
@@ -23,7 +21,10 @@ public class Phone {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
+    @Column(name = "phone_brand",nullable = false)
     private  String brand;
+    @Column(name = "phone_price",nullable = false,precision = 6,scale = 5)
     private double price;
+
 
 }

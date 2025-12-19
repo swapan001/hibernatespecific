@@ -15,6 +15,7 @@ public class TestSaveStudent {
     public static void main(String[] args) {
         Student student=new Student();
         student.setName("Swapan Samanta");
+        student.setSclass(11);
 
         et.begin();
         em.persist(student);
@@ -27,6 +28,7 @@ public class TestSaveStudent {
 
         try{
             student1.setName("Rohit Bag");
+            student1.setSclass(12);
             session.save(student1);
             transaction.commit();
             System.out.println("successfully insert student1 data with using only hibernate session");
@@ -42,6 +44,7 @@ public class TestSaveStudent {
         try{
             et.begin();
             student2.setName("Sayan Das");
+            student2.setSclass(12);
             em.persist(student2);
             et.commit();
             System.out.println("successfully insert student name as null, using JPA + hibernate");

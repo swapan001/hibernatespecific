@@ -12,15 +12,24 @@ import javax.persistence.*;
 @Getter
 @ToString
 @EqualsAndHashCode
+@Table(name="StudentTable")
 public class Student {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="sid")
     private int id;
-    @Column(nullable = false)//it defines the column not accept null value
+
+    @Column(nullable = false,name = "sname",unique = false)//it defines the column not accept null value
     private String name;
+    @Column(name = "class",nullable = false)
+    private int sclass;
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public void setSclass(int sclass) {
+        this.sclass = sclass;
     }
 
     public Student(String name) {
